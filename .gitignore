@@ -1,0 +1,9 @@
+obj_dir/
+work/
+transcript
+*.vcd
+*.fst
+*.wlf
+*.log
+__pycache__/
+*.pyc

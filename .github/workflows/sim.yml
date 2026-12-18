@@ -1,0 +1,20 @@
+name: RTL Lint, Co-Sim & Golden CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Verilator and Python
+        run: sudo apt-get update && sudo apt-get install -y verilator python3
+      - name: Lint AXI4-Lite UART RTL
+        run: make -C sim lint
+      - name: Build and run Verilator C++ co-sim harness
+        run: make -C sim verilator-cosim
+      - name: Run Python UART golden model check
+        run: make -C sim golden
